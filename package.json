@@ -1,0 +1,1 @@
+{"name":"rewind-local","private":true,"type":"module","scripts":{"demo":"node demo.js","test":"node --test test.js"},"dependencies":{"playwright":"https://registry.npmjs.org/playwright/-/playwright-1.65.2.tgz","playwright-core":"https://registry.npmjs.org/playwright-core/-/playwright-core-1.65.2.tgz"}}

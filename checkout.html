@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Synthetic checkout</title>
+<button data-testid="add">Add product</button>
+<label>Email <input type="email" data-testid="email"></label>
+<label>Secret <input type="password" autocomplete="off"></label>
+<button data-testid="submit">Place order</button>
+<output></output>
+<script>
+let added = false
+const [add, submit] = document.querySelectorAll('button')
+add.onclick = () => { added = true }
+submit.onclick = () => {
+  const email = document.querySelector('input')
+  if (!added || !email.value || !email.validity.valid) return
+  if (window.variant === 'fixed') {
+    document.querySelector('output').textContent = 'Confirmed'
+    return
+  }
+  const code = window.variant === 'broken' ? 'CART_EMPTY' : 'STOCK_LOW'
+  throw Object.assign(new Error('Checkout failed for ' + email.value), { code })
+}
+</script>
